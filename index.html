@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLOBAL MED HELP - স্বাস্থ্যসেবা সহায়তা</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef5fc;
+      --navy: #14284b;
+      --navy-dark: #0d1b33;
+      --blue: #0095da;
+      --blue-hover: #007cb8;
+      --teal: #0ea5a4;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 10px 28px rgba(20, 40, 75, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+    }
+
+    .nav-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #d5e6f7;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-title span {
+      color: var(--blue);
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .menu-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      font-size: 1.35rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-drawer {
+      display: none;
+      max-width: 980px;
+      margin: 10px auto 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-drawer.open {
+      display: flex;
+    }
+
+    .nav-drawer a {
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 32px 22px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .hero-logo-box {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 16px;
+      border-radius: 24px;
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #d5e6f7;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .hero h1 span {
+      color: var(--blue);
+    }
+
+    .hero-tagline {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--navy);
+      max-width: 620px;
+      margin: 0 auto 20px;
+      line-height: 1.45;
+    }
+
+    .highlight-card {
+      background: #ffffff;
+      border: 1px solid #d9e6f2;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: left;
+      max-width: 620px;
+      margin: 0 auto 22px;
+      box-shadow: 0 4px 14px rgba(20, 40, 75, 0.04);
+    }
+
+    .mini-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #e3f2fd;
+      color: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .highlight-card p {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s ease;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-dark);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--navy);
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-soft);
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .btn-blue:hover {
+      background: var(--blue-hover);
+    }
+
+    /* Section Headings */
+    .section {
+      margin-bottom: 26px;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Services Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .service-card h3 {
+      font-size: 1.3rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Open Platform Banner */
+    .join-banner {
+      background: linear-gradient(145deg, #13294b 0%, #1d3f73 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+
+    .pill-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .join-banner h2 {
+      font-size: 1.65rem;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .join-banner p {
+      color: #e2e8f0;
+      font-size: 1rem;
+      margin-bottom: 18px;
+    }
+
+    .role-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .role-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Founder Card */
+    .founder-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+
+    .founder-avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      background: var(--surface-soft);
+      border: 1px solid #d5e6f7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .founder-name {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .founder-name-bn {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .founder-role {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    .founder-role span {
+      color: var(--blue);
+    }
+
+    .founder-bio {
+      color: var(--text-main);
+      font-size: 1rem;
+    }
+
+    /* Contact & Form */
+    .contact-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .email-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .email-label {
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+
+    .email-address {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      word-break: break-all;
+      margin-bottom: 8px;
+    }
+
+    .email-note {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+      font-size: 0.98rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text-main);
+      background: #ffffff;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--blue);
+    }
+
+    textarea.form-control {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--blue);
+      min-height: 22px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 26px 16px 34px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .footer-brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+
+    .footer-sub {
+      font-weight: 600;
+      color: var(--navy);
+      font-size: 0.98rem;
+      margin-bottom: 10px;
+    }
+
+    .footer-copy {
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 720px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .role-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .btn-group {
+        flex-direction: row;
+        justify-content: center;
+      }
+
+      .btn-group .btn {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reusable Medical Cross + Wing SVG -->
+  <svg width="0" height="0" style="position:absolute;visibility:hidden;" aria-hidden="true">
+    <defs>
+      <g id="gmh-emblem">
+        <rect x="42" y="18" width="16" height="64" rx="5" fill="#0095da" />
+        <rect x="22" y="34" width="56" height="15" rx="5" fill="#0095da" />
+        <circle cx="50" cy="41.5" r="8" fill="#ffffff" />
+        <circle cx="50" cy="41.5" r="4" fill="#0095da" />
+        <path d="M22 44 C12 40, 8 31, 14 24 C17 31, 23 35, 31 36 Z" fill="#0095da" />
+        <path d="M78 44 C88 40, 92 31, 86 24 C83 31, 77 35, 69 36 Z" fill="#0095da" />
+        <path d="M26 78 C36 62, 54 50, 78 42 C66 56, 56 70, 52 84 C44 82, 34 81, 26 78 Z" fill="#14284b" />
+      </g>
+    </defs>
+  </svg>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#top" class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 100 100" width="34" height="34">
+            <use href="#gmh-emblem"></use>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">GLOBAL MED <span>HELP</span></div>
+          <div class="brand-sub">গ্লোবাল মেডি হেল্প</div>
+        </div>
+      </a>
+      <button type="button" class="menu-btn" id="menuToggle" aria-label="মেনু খুলুন">☰</button>
+    </div>
+    <nav class="nav-drawer" id="navDrawer">
+      <a href="#services">আমাদের সেবাসমূহ</a>
+      <a href="#join">আমাদের সাথে যুক্ত হোন</a>
+      <a href="#about">আমার পরিচয়</a>
+      <a href="#contact">যোগাযোগের মাধ্যম</a>
+    </nav>
+  </header>
+
+  <main class="container" id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-logo-box">
+        <svg viewBox="0 0 100 100" width="84" height="84">
+          <use href="#gmh-emblem"></use>
+        </svg>
+      </div>
+      <h1>GLOBAL MED <span>HELP</span></h1>
+      <p class="hero-tagline">আপনার স্বাস্থ্যসেবায় বিশ্বস্ত অনলাইন সহযোগী</p>
+
+      <div class="highlight-card">
+        <div class="mini-icon">👤</div>
+        <p>
+          শুধুমাত্র রোগীদের জন্যই নয়—চাইলে নতুন ডাক্তার, ডায়াগনস্টিক সেন্টার, ক্লিনিক, হাসপাতাল কিংবা স্বেচ্ছাসেবী ব্লাড ডোনাররাও আমাদের সাথে যুক্ত হতে পারবেন।
+        </p>
+      </div>
+
+      <div class="btn-group">
+        <a href="#contact" class="btn btn-navy">সরাসরি যোগাযোগ করুন →</a>
+        <a href="#services" class="btn btn-outline">সেবাসমূহ দেখুন</a>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services">
+      <div class="section-head">
+        <div class="section-tag">আমাদের কার্যক্রম</div>
+        <h2 class="section-title">আমাদের সেবাসমূহ</h2>
+        <p class="section-desc">
+          সঠিক সময়ে সঠিক চিকিৎসা তথ্য ও জরুরি সহায়তা পৌঁছে দিতে আমরা নিরলসভাবে কাজ করছি।
+        </p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="service-card">
+          <div class="mini-icon">📅</div>
+          <h3>ডাক্তার অ্যাপয়েন্টমেন্ট ও পরামর্শ সহায়তা</h3>
+          <p>
+            রোগের ধরন অনুযায়ী সঠিক বিশেষজ্ঞ ডাক্তার খুঁজে পেতে এবং সিরিয়াল বা অ্যাপয়েন্টমেন্ট নিতে দ্রুত অনলাইন সহায়তা।
+          </p>
+        </article>
+
+        <article class="service-card">
+          <div class="mini-icon" style="background:#dcfce7;color:#0d9488;">📋</div>
+          <h3>ডায়াগনস্টিক ও টেস্ট তথ্য সহায়তা</h3>
+          <p>
+            বিভিন্ন নির্ভরযোগ্য ডায়াগনস্টিক সেন্টার, হাসপাতাল ও মেডিকেল টেস্ট সংক্রান্ত প্রয়োজনীয় তথ্য ও দিকনির্দেশনা।
+          </p>
+        </article>
+
+        <article class="service-card">
+          <div class="mini-icon" style="background:#fee2e2;color:#dc2626;">🩸</div>
+          <h3>জরুরি রক্ত ও ব্লাড ডোনার সমন্বয়</h3>
+          <p>
+            জরুরি মুহূর্তে রোগীর জন্য প্রয়োজনীয় রক্তের গ্রুপ অনুযায়ী স্বেচ্ছাসেবী ব্লাড ডোনারের সাথে দ্রুত যোগাযোগ সমন্বয়।
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Open Platform Banner -->
+    <section class="join-banner" id="join">
+      <span class="pill-badge">সবার জন্য উন্মুক্ত প্ল্যাটফর্ম</span>
+      <h2>শুধু রোগীদের জন্য নয়—আপনিও যুক্ত হতে পারেন আমাদের সাথে</h2>
+      <p>
+        এই প্ল্যাটফর্মটি শুধুমাত্র রোগীদের সেবার জন্য নয়। আপনি যদি একজন ডাক্তার হন, অথবা আপনার ডায়াগনস্টিক সেন্টার, ক্লিনিক বা হাসপাতাল থাকে, কিংবা আপনি একজন স্বেচ্ছাসেবী ব্লাড ডোনার হতে চান—তবে আমাদের সাথে যুক্ত হয়ে মানবসেবায় অংশ নিতে পারেন।
+      </p>
+      <div class="role-list">
+        <div class="role-pill">🩺 নতুন ও বিশেষজ্ঞ ডাক্তার</div>
+        <div class="role-pill">🏥 হাসপাতাল ও ক্লিনিক</div>
+        <div class="role-pill">🔬 ডায়াগনস্টিক সেন্টার</div>
+        <div class="role-pill">🩸 স্বেচ্ছাসেবী ব্লাড ডোনার</div>
+      </div>
+    </section>
+
+    <!-- Founder -->
+    <section class="founder-card" id="about">
+      <div class="founder-avatar">
+        <svg viewBox="0 0 100 100" width="56" height="56">
+          <use href="#gmh-emblem"></use>
+        </svg>
+      </div>
+      <div class="section-tag">আমার পরিচয়</div>
+      <div class="founder-name">FARDIN RAHMAN</div>
+      <div class="founder-name-bn">(ফারদিন রহমান)</div>
+      <div class="founder-role">Founder &amp; CEO, <span>GLOBAL MED HELP</span></div>
+      <p class="founder-bio">
+        গ্লোবাল মেডি হেল্প (GLOBAL MED HELP) একটি স্বাধীন অনলাইন স্বাস্থ্যসেবা সহায়তা উদ্যোগ। আমাদের মূল লক্ষ্য হলো সাধারণ মানুষের কাছে দ্রুত ও সঠিক স্বাস্থ্যতথ্য, ডাক্তার-হাসপাতাল সংক্রান্ত দিকনির্দেশনা এবং জরুরি মুহূর্তে রক্তের সহায়তা পৌঁছে দেওয়া।
+      </p>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-card" id="contact">
+      <div class="section-head">
+        <div class="section-tag">সরাসরি সংযোগ</div>
+        <h2 class="section-title">যোগাযোগের মাধ্যম</h2>
+        <p class="section-desc">
+          যেকোনো স্বাস্থ্যসেবা তথ্য, রক্তের প্রয়োজন কিংবা ডাক্তার/ক্লিনিক/ব্লাড ডোনার হিসেবে যুক্ত হতে শুধুমাত্র নিচের ইমেইলের মাধ্যমে যোগাযোগ করুন।
+        </p>
+      </div>
+
+      <div class="email-box">
+        <div class="email-label">অফিসিয়াল ইমেইল ঠিকানা</div>
+        <div class="email-address">Global.med.help127@gmail.com</div>
+        <p class="email-note">
+          রোগীদের সহায়তা, জরুরি রক্তের অনুরোধ কিংবা ডাক্তার, ডায়াগনস্টিক সেন্টার, ক্লিনিক, হাসপাতাল ও ব্লাড ডোনার হিসেবে যুক্ত হতে সরাসরি ইমেইল পাঠান।
+        </p>
+        <a href="mailto:Global.med.help127@gmail.com" class="btn btn-navy" style="width:100%;">সরাসরি ইমেইল পাঠান</a>
+      </div>
+
+      <form id="supportForm">
+        <div class="form-group">
+          <label for="topicSelect">আবেদনের ধরন</label>
+          <select id="topicSelect" class="form-control">
+            <option value="রোগী হিসেবে ডাক্তার/সেবা সহায়তা">রোগী হিসেবে ডাক্তার/সেবা সহায়তা</option>
+            <option value="জরুরি রক্ত বা ব্লাড ডোনার অনুরোধ">জরুরি রক্ত বা ব্লাড ডোনার অনুরোধ</option>
+            <option value="ডাক্তার হিসেবে যুক্ত হতে চাই">ডাক্তার হিসেবে যুক্ত হতে চাই</option>
+            <option value="ডায়াগনস্টিক সেন্টার / ক্লিনিক / হাসপাতাল যুক্তকরণ">ডায়াগনস্টিক সেন্টার / ক্লিনিক / হাসপাতাল যুক্তকরণ</option>
+            <option value="স্বেচ্ছাসেবী ব্লাড ডোনার হিসেবে যুক্ত হতে চাই">স্বেচ্ছাসেবী ব্লাড ডোনার হিসেবে যুক্ত হতে চাই</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="detailsInput">বিস্তারিত তথ্য</label>
+          <textarea
+            id="detailsInput"
+            class="form-control"
+            placeholder="আপনার এলাকা, রক্তের গ্রুপ বা সংক্ষিপ্ত বিবরণ লিখুন..."
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-blue" style="width:100%;margin-bottom:10px;">ইমেইল পাঠান</button>
+        <button type="button" id="copyBtn" class="btn btn-outline" style="width:100%;">বার্তা কপি করুন</button>
+        <div class="status-msg" id="statusMsg"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand">GLOBAL MED HELP</div>
+    <div class="footer-sub">গ্লোবাল মেডি হেল্প • Founder &amp; CEO: Fardin Rahman</div>
+    <div class="footer-copy">© ২০২৬ GLOBAL MED HELP. সর্বস্বত্ব সংরক্ষিত।</div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navDrawer = document.getElementById('navDrawer');
+    menuToggle.addEventListener('click', () => {
+      navDrawer.classList.toggle('open');
+    });
+
+    navDrawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navDrawer.classList.remove('open'));
+    });
+
+    const supportForm = document.getElementById('supportForm');
+    const topicSelect = document.getElementById('topicSelect');
+    const detailsInput = document.getElementById('detailsInput');
+    const copyBtn = document.getElementById('copyBtn');
+    const statusMsg = document.getElementById('statusMsg');
+
+    function buildMessage() {
+      const topic = topicSelect.value;
+      const details = detailsInput.value.trim() || 'বিস্তারিত তথ্য পরে জানানো হবে।';
+      return `বিষয়: ${topic}\nবিস্তারিত:\n${details}\n\n— GLOBAL MED HELP`;
+    }
+
+    supportForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const subject = encodeURIComponent(`GLOBAL MED HELP - ${topicSelect.value}`);
+      const body = encodeURIComponent(buildMessage());
+      window.location.href = `mailto:Global.med.help127@gmail.com?subject=${subject}&body=${body}`;
+      statusMsg.textContent = 'আপনার ডিভাইসের ইমেইল অ্যাপ খোলা হচ্ছে...';
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      const text = buildMessage();
+      try {
+        await navigator.clipboard.writeText(text);
+        statusMsg.textContent = 'বার্তাটি কপি করা হয়েছে!';
+      } catch {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        statusMsg.textContent = 'বার্তাটি কপি করা হয়েছে!';
+      }
+    });
+  </script>
+</body>
+</html>
